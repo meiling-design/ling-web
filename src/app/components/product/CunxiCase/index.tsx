@@ -9,17 +9,14 @@ import { CUNXI_CHAPTERS } from "./chapters";
 import { CaseChapterNav } from "../CaseChapterNav";
 import { scrollToCaseChapter, useActiveChapter } from "../useActiveChapter";
 import { CaseFooterNav } from "./components/CaseFooterNav";
-import { BrandHero } from "./sections/01BrandHero";
-import { Overview } from "./sections/02Overview";
-import { Problem } from "./sections/03Problem";
-import { UserResearch } from "./sections/04UserResearch";
-import { Strategy } from "./sections/05Strategy";
-import { CoreExperience } from "./sections/06CoreExperience";
-import { CapabilityGap } from "./sections/07CapabilityGap";
-import { CareerAssets } from "./sections/08CareerAssets";
-import { BrandSystem } from "./sections/09BrandSystem";
-import { AiEngineering } from "./sections/10AiEngineering";
-import { Reflection } from "./sections/11Reflection";
+import { ProductOverview } from "./sections/01ProductOverview";
+import { Scenarios } from "./sections/02Scenarios";
+import { Framework } from "./sections/03Framework";
+import { Features } from "./sections/04Features";
+import { Advantages } from "./sections/05Advantages";
+import { AiArchitecture } from "./sections/06AiArchitecture";
+import { BrandVisual } from "./sections/07BrandVisual";
+import { Reflection } from "./sections/08Reflection";
 import "./cunxi-case.css";
 
 interface CunxiCaseProps {
@@ -41,7 +38,9 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
   /** 只有真实存在的图片才进入 Lightbox */
   const gallery = useMemo(() => {
     const screens = Object.values(cunxiAssets.screens);
-    return [...screens, cunxiAssets.ip.nebula].filter((value): value is string => Boolean(value));
+    return [cunxiAssets.brand.system, ...screens, cunxiAssets.ip.poster].filter(
+      (value): value is string => Boolean(value),
+    );
   }, []);
 
   // DEV 断言：章节数量与 DOM 必须一致
@@ -76,16 +75,13 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
         ariaLabel="寸隙案例章节导航"
       />
 
-      <BrandHero />
-      <Overview />
-      <Problem />
-      <UserResearch />
-      <Strategy />
-      <CoreExperience onOpenImage={openImage} />
-      <CapabilityGap />
-      <CareerAssets onOpenImage={openImage} />
-      <BrandSystem onOpenImage={openImage} />
-      <AiEngineering />
+      <ProductOverview onOpenImage={openImage} />
+      <Scenarios />
+      <Framework />
+      <Features onOpenImage={openImage} />
+      <Advantages />
+      <AiArchitecture />
+      <BrandVisual onOpenImage={openImage} />
       <Reflection />
 
       <CaseFooterNav

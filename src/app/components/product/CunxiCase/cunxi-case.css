@@ -1785,6 +1785,42 @@
   color: var(--cx-faint);
 }
 
+/* --- V2 新增：价值总结条 / 功能区块翻转 --- */
+
+.cunxi-value-strip {
+  margin-top: 48px;
+  padding: 40px 28px;
+  border: 1px solid rgba(125, 159, 239, 0.36);
+  border-radius: var(--cx-radius);
+  background: rgba(125, 159, 239, 0.08);
+  text-align: center;
+}
+
+.cunxi-value-strip span {
+  display: block;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cx-ink);
+}
+
+.cunxi-value-strip p {
+  margin: 12px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--cx-faint);
+}
+
+.cunxi-split--flip > :first-child {
+  order: 2;
+}
+
+@media (max-width: 1100px) {
+  .cunxi-split--flip > :first-child {
+    order: 0;
+  }
+}
+
 /* --- 06 Core experience：典型任务流程 --- */
 
 .cunxi-taskflow {
@@ -1938,5 +1974,326 @@
   .cunxi-persona-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+  }
+}
+
+/* --- 07 星云 IP 交互 --- */
+
+.cunxi-ip {
+  width: 100%;
+}
+
+.cunxi-ip-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 36px 28px;
+  border: 1px solid rgba(181, 154, 217, 0.28);
+  border-radius: var(--cx-radius);
+  background:
+    radial-gradient(120% 90% at 50% 18%, rgba(125, 159, 239, 0.16), rgba(125, 159, 239, 0) 62%),
+    radial-gradient(110% 100% at 50% 110%, rgba(181, 154, 217, 0.2), rgba(181, 154, 217, 0) 60%),
+    linear-gradient(180deg, #fbfafe 0%, #f6f3fb 100%);
+  overflow: hidden;
+}
+
+.cunxi-ip-breathe {
+  animation: cunxi-ip-breathe 4.4s ease-in-out infinite;
+}
+
+@keyframes cunxi-ip-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.cunxi-ip-figure {
+  width: min(300px, 76vw);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 主图 + 眨眼图叠层：两图 viewBox 一致，同一 contain 规则下完全重合 */
+.cunxi-ip-stack {
+  position: relative;
+  height: min(250px, 62vw);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cunxi-ip-main-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cunxi-ip-blink-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cunxi-ip-blink-img.is-blinking {
+  animation: cunxi-ip-blink 190ms ease-in-out;
+}
+
+@keyframes cunxi-ip-blink {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.cunxi-ip-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(37, 41, 54, 0.2);
+  border-radius: 16px;
+  color: var(--cx-faint);
+  text-align: center;
+}
+
+.cunxi-ip-placeholder strong {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: var(--cx-muted);
+}
+
+.cunxi-ip-placeholder em {
+  font-style: normal;
+  font-size: 0.86rem;
+  color: var(--cx-ink);
+}
+
+.cunxi-ip-placeholder small {
+  font-size: 0.68rem;
+}
+
+.cunxi-ip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cunxi-ip-controls button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 16px;
+  border: 1px solid var(--cx-line);
+  border-radius: 999px;
+  background: var(--cx-card);
+  color: var(--cx-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cunxi-ip-controls button span {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cx-faint);
+}
+
+.cunxi-ip-controls button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125, 159, 239, 0.6);
+}
+
+.cunxi-ip-controls button:active {
+  transform: translateY(0);
+}
+
+.cunxi-ip-controls button:focus-visible {
+  outline: 2px solid var(--cx-blue);
+  outline-offset: 2px;
+}
+
+.cunxi-ip-controls button.is-active {
+  border-color: var(--cx-blue);
+  background: rgba(125, 159, 239, 0.14);
+}
+
+.cunxi-ip-controls button.is-active span {
+  color: #4f6fce;
+}
+
+.cunxi-ip-controls button.is-celebrate.is-active {
+  border-color: #c98bb5;
+  background: rgba(233, 191, 203, 0.22);
+}
+
+.cunxi-ip-controls button.is-celebrate.is-active span {
+  color: #b4769a;
+}
+
+@media (max-width: 540px) {
+  .cunxi-ip-stage {
+    min-height: 260px;
+    padding: 24px 16px;
+  }
+
+  .cunxi-ip-controls button {
+    padding: 8px 13px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cunxi-ip-breathe {
+    animation: none;
+  }
+}
+
+/* --- 07 星云 IP 多形象画廊 --- */
+
+.cunxi-ip-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cunxi-ip-card {
+  margin: 0;
+}
+
+.cunxi-ip-card-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 28px;
+  border: 1px solid rgba(181, 154, 217, 0.28);
+  border-radius: var(--cx-radius);
+  background:
+    radial-gradient(120% 90% at 50% 18%, rgba(125, 159, 239, 0.14), rgba(125, 159, 239, 0) 62%),
+    radial-gradient(110% 100% at 50% 110%, rgba(181, 154, 217, 0.18), rgba(181, 154, 217, 0) 60%),
+    linear-gradient(180deg, #fbfafe 0%, #f6f3fb 100%);
+  overflow: hidden;
+}
+
+.cunxi-ip-card-breathe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  animation: cunxi-ip-card-breathe 4.6s ease-in-out infinite;
+}
+
+@keyframes cunxi-ip-card-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.cunxi-ip-card-breathe img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cunxi-ip-card-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(37, 41, 54, 0.2);
+  border-radius: 14px;
+  color: var(--cx-faint);
+  text-align: center;
+}
+
+.cunxi-ip-card-placeholder strong {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--cx-muted);
+}
+
+.cunxi-ip-card-placeholder em {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: var(--cx-ink);
+}
+
+.cunxi-ip-card-meta {
+  display: grid;
+  gap: 3px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.cunxi-ip-card-meta strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cx-ink);
+}
+
+.cunxi-ip-card-meta span {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--cx-muted);
+}
+
+@media (max-width: 640px) {
+  .cunxi-ip-gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cunxi-ip-card-stage {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cunxi-ip-card-breathe {
+    animation: none;
   }
 }
