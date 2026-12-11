@@ -62,7 +62,7 @@ export function AiArchitecture() {
     <section id="ai-architecture" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="06"
+          index="07"
           label="AI 工作流与技术系统如何支撑产品"
           enLabel="AI & Technical Architecture"
           lede="为了让职业资产管理、多岗位匹配与 AI 对话形成完整的产品体验，寸隙采用 Flutter 客户端与 FastAPI 服务架构，并通过 LangGraph 组织 AI 分析流程。"

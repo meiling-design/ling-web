@@ -2297,3 +2297,357 @@
     animation: none;
   }
 }
+
+/* ============================================================
+   01 · 四个一级页面横向排布 / App Screens
+   替换原轮播（原 .cunxi-carousel-* 无样式定义，导致纵向堆叠）
+   ============================================================ */
+
+.cunxi-screen-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  /* stretch 让四张卡片等高，底部状态标注对齐 */
+  align-items: stretch;
+}
+
+/* Reveal 包了一层 div 作为 grid item，需一并拉伸 */
+.cunxi-screen-row > * {
+  min-width: 0;
+  height: 100%;
+}
+
+.cunxi-screen-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 20px 16px 22px;
+  border: 1px solid var(--cx-line);
+  border-radius: var(--cx-radius);
+  background: var(--cx-card);
+}
+
+.cunxi-screen-item .cunxi-phone {
+  max-width: 100%;
+}
+
+.cunxi-screen-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cunxi-screen-tab {
+  flex: none;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cx-blue);
+}
+
+.cunxi-screen-item-head strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--cx-ink);
+}
+
+.cunxi-screen-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--cx-muted);
+}
+
+.cunxi-screen-state {
+  margin-top: auto;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--cx-faint);
+}
+
+.cunxi-screen-note {
+  margin: 20px 0 0;
+  max-width: 760px;
+  line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+  .cunxi-screen-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 540px) {
+  /* 手机端保持「横向」语义：单行滑动，不纵向堆叠 */
+  .cunxi-screen-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cunxi-screen-item {
+    scroll-snap-align: start;
+  }
+}
+
+/* ============================================================
+   07 · 珊瑚红作品展板 / Showcase Board
+   对比色衬底 + 互补色光晕 + 悬浮白卡 + 背景文字
+   ============================================================ */
+
+.cunxi-showcase {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px;
+  padding: 56px 52px 108px;
+  overflow: hidden;
+  border-radius: 26px;
+  /* 左上偏深保证白字对比度 ≥ 4.5:1，右下提亮呼应参考图 */
+  background: linear-gradient(135deg, #b84038 0%, #c9483f 32%, #d9534b 68%, #e2685e 100%);
+  box-shadow: 0 26px 60px rgba(146, 55, 46, 0.2);
+}
+
+.cunxi-showcase-glow {
+  position: absolute;
+  top: -34%;
+  right: -18%;
+  z-index: -1;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(181, 154, 217, 0.5) 0%,
+    rgba(125, 159, 239, 0.28) 44%,
+    rgba(125, 159, 239, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.cunxi-showcase-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: 760px;
+  color: #fff;
+}
+
+.cunxi-showcase-index {
+  flex: none;
+  font-size: clamp(4.4rem, 9vw, 7.4rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cunxi-showcase-headcopy {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.cunxi-showcase-en {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cunxi-showcase-title {
+  margin: 12px 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.cunxi-showcase-intro {
+  max-width: 560px;
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.cunxi-showcase-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+  margin-top: 52px;
+}
+
+.cunxi-showcase-col {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* 参考图的错落排布：右列整体下沉 */
+.cunxi-showcase-col--offset {
+  margin-top: 56px;
+}
+
+.cunxi-showcase-card {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--cx-radius);
+  background: #fff;
+  box-shadow: 0 22px 48px rgba(103, 34, 28, 0.26);
+  color: var(--cx-ink);
+}
+
+/* 白卡内沿用原 token，但局部提高辅助文字对比度保证可读 */
+.cunxi-showcase-card .cunxi-small,
+.cunxi-showcase-card .cunxi-eyebrow {
+  color: #5b5f70;
+}
+
+.cunxi-showcase-card .cunxi-body {
+  color: #4b4f60;
+}
+
+.cunxi-showcase-card .cunxi-type-row span,
+.cunxi-showcase-card .cunxi-swatch-meta code {
+  color: #5b5f70;
+}
+
+.cunxi-showcase-wordmark {
+  position: absolute;
+  bottom: -0.14em;
+  left: 44px;
+  z-index: 0;
+  font-size: clamp(3.4rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1100px) {
+  .cunxi-showcase {
+    padding: 44px 36px 96px;
+  }
+
+  .cunxi-showcase-col--offset {
+    margin-top: 36px;
+  }
+
+  .cunxi-showcase-wordmark {
+    left: 32px;
+  }
+}
+
+@media (max-width: 820px) {
+  .cunxi-showcase {
+    padding: 36px 24px 84px;
+    border-radius: 20px;
+  }
+
+  .cunxi-showcase-head {
+    gap: 18px;
+  }
+
+  .cunxi-showcase-index {
+    font-size: 4rem;
+  }
+
+  .cunxi-showcase-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 36px;
+  }
+
+  .cunxi-showcase-col--offset {
+    margin-top: 0;
+  }
+
+  .cunxi-showcase-wordmark {
+    left: 22px;
+    font-size: 3.2rem;
+  }
+}
+
+@media (max-width: 540px) {
+  /* 窄屏下编号改为独立一行，介绍文字占满宽度，避免行宽过碎 */
+  .cunxi-showcase-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cunxi-showcase-index {
+    font-size: 3.4rem;
+  }
+
+  .cunxi-showcase-headcopy {
+    padding-top: 0;
+  }
+
+  .cunxi-showcase-en {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+
+  .cunxi-showcase-title {
+    margin-top: 8px;
+    font-size: 1.6rem;
+  }
+
+  .cunxi-showcase-card {
+    padding: 20px 18px;
+  }
+
+  .cunxi-showcase-intro {
+    font-size: 0.86rem;
+  }
+}
+
+/* ---------- Feature screenshots：主图 + 细节图并排 ---------- */
+
+.cunxi-feature-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.cunxi-feature-shots .cunxi-phone {
+  max-width: 210px;
+}
+
+.cunxi-feature-shots .cunxi-phone-caption {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .cunxi-feature-shots {
+    gap: 14px;
+  }
+
+  .cunxi-feature-shots .cunxi-phone {
+    max-width: 190px;
+  }
+}
+
+@media (max-width: 540px) {
+  .cunxi-feature-shots .cunxi-phone {
+    max-width: 170px;
+  }
+}

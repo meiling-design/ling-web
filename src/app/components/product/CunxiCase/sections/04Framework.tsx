@@ -53,7 +53,7 @@ export function Framework() {
     <section id="framework" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="03"
+          index="04"
           label="五大业务能力，组成一个职业成长体验"
           enLabel="Product Framework"
           lede="寸隙围绕个人职业信息的整理、分析与持续探索建立产品能力。以职业资产作为信息基础，以岗位分析作为认知工具，以 AI 对话作为延伸入口，再通过历史记录保留每一次探索的过程。"

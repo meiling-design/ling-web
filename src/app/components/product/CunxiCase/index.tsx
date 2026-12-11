@@ -10,13 +10,14 @@ import { CaseChapterNav } from "../CaseChapterNav";
 import { scrollToCaseChapter, useActiveChapter } from "../useActiveChapter";
 import { CaseFooterNav } from "./components/CaseFooterNav";
 import { ProductOverview } from "./sections/01ProductOverview";
-import { Scenarios } from "./sections/02Scenarios";
-import { Framework } from "./sections/03Framework";
-import { Features } from "./sections/04Features";
-import { Advantages } from "./sections/05Advantages";
-import { AiArchitecture } from "./sections/06AiArchitecture";
-import { BrandVisual } from "./sections/07BrandVisual";
-import { Reflection } from "./sections/08Reflection";
+import { UserResearch } from "./sections/02UserResearch";
+import { Scenarios } from "./sections/03Scenarios";
+import { Framework } from "./sections/04Framework";
+import { Features } from "./sections/05Features";
+import { Advantages } from "./sections/06Advantages";
+import { AiArchitecture } from "./sections/07AiArchitecture";
+import { BrandVisual } from "./sections/08BrandVisual";
+import { Reflection } from "./sections/09Reflection";
 import "./cunxi-case.css";
 
 interface CunxiCaseProps {
@@ -35,10 +36,17 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
     isDisabled: isLightboxOpen,
   });
 
-  /** 只有真实存在的图片才进入 Lightbox */
+  /** 页面上实际展示的设计稿（01 章 4 张 + 04 章 10 个图位，去重后 12 张） */
   const gallery = useMemo(() => {
-    const screens = Object.values(cunxiAssets.screens);
-    return [cunxiAssets.brand.system, ...screens, cunxiAssets.ip.poster].filter(
+    const displayed: (keyof typeof cunxiAssets.design)[] = [
+      "home", "bestMatch", "aiChat", "profile",
+      "careerAssets", "myResume1",
+      "careerAnalysis", "jobProgress",
+      "matchScore", "aiAdvisor",
+      "growthHistory", "matchHistory",
+    ];
+    const design = displayed.map((key) => cunxiAssets.design[key]);
+    return [cunxiAssets.brand.system, cunxiAssets.brand.showcase, ...design, cunxiAssets.ip.poster].filter(
       (value): value is string => Boolean(value),
     );
   }, []);
@@ -76,6 +84,7 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
       />
 
       <ProductOverview onOpenImage={openImage} />
+      <UserResearch />
       <Scenarios />
       <Framework />
       <Features onOpenImage={openImage} />

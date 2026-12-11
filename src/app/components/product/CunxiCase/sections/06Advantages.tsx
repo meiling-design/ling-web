@@ -29,7 +29,7 @@ export function Advantages() {
     <section id="advantages" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="05"
+          index="06"
           label="与单次简历匹配工具有什么不同"
           enLabel="Product Advantages"
           lede="传统的简历工具通常围绕一次简历编辑或一次岗位匹配展开。寸隙尝试将这些分散的过程连接起来：从个人职业信息出发，延伸到多岗位比较、能力解释和 AI 对话，让职业探索不再只是一次性的操作。"

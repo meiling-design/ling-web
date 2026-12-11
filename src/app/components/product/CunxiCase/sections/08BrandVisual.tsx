@@ -4,6 +4,7 @@ import { NebulaCard } from "../components/NebulaCard";
 import { NebulaInteractive } from "../components/NebulaInteractive";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
+import { ShowcaseBoard } from "../components/ShowcaseBoard";
 
 const palette = [
   { name: "Ink", hex: "#252936", color: "#252936" },
@@ -35,23 +36,22 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
     <section id="brand-visual" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="07"
+          index="08"
           label="柔和、克制，有秩序也有温度"
           enLabel="Brand & Visual System"
           lede="职业成长是一件需要长期面对自己的事情。寸隙希望通过柔和、克制的视觉表达，降低传统求职工具带来的紧张感，同时保持信息呈现的清晰度，让产品既有分析工具的秩序，也有长期陪伴的温度。"
         />
 
-        <Reveal>
-          <div className="cunxi-subhead" style={{ marginTop: 44 }}>
-            <h3 className="cunxi-h3">01 · 品牌识别 / Brand Identity</h3>
-            <span>Logo · Key Visual · Graphic Language</span>
-          </div>
-        </Reveal>
-
-        <div className="cunxi-brand-board">
-          <div style={{ display: "grid", gap: 20 }}>
+        <ShowcaseBoard
+          index="01"
+          enLabel="Brand Identity / 品牌识别"
+          title="品牌识别"
+          intro="寸隙的品牌识别建立在「柔和、克制」之上：低饱和的字标、有秩序的色板与克制的字体层级。下方四组资产均以白色卡片悬浮呈现，与珊瑚红衬底形成明确对比，便于逐项查看。"
+          wordmark="IDENTITY"
+        >
+          <div className="cunxi-showcase-col">
             <Reveal>
-              <div className="cunxi-card">
+              <div className="cunxi-showcase-card">
                 <p className="cunxi-eyebrow">Logo / 字标</p>
                 <div style={{ marginTop: 16 }}>
                   <AssetFrame
@@ -68,7 +68,7 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
             </Reveal>
 
             <Reveal delay={0.05}>
-              <div className="cunxi-card">
+              <div className="cunxi-showcase-card">
                 <p className="cunxi-eyebrow">Graphic Language / 图形语言</p>
                 <div className="cunxi-gap-visual" aria-hidden="true">
                   <span />
@@ -83,9 +83,9 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
             </Reveal>
           </div>
 
-          <div style={{ display: "grid", gap: 20 }}>
+          <div className="cunxi-showcase-col cunxi-showcase-col--offset">
             <Reveal delay={0.04}>
-              <div className="cunxi-card">
+              <div className="cunxi-showcase-card">
                 <p className="cunxi-eyebrow">Brand Palette / 品牌色</p>
                 <div className="cunxi-palette" style={{ marginTop: 16 }}>
                   {palette.map((color) => (
@@ -102,7 +102,7 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="cunxi-card">
+              <div className="cunxi-showcase-card">
                 <p className="cunxi-eyebrow">Typography / 字体层级</p>
                 <div style={{ marginTop: 10 }}>
                   {typeScale.map((row) => (
@@ -125,7 +125,7 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
               </div>
             </Reveal>
           </div>
-        </div>
+        </ShowcaseBoard>
 
         <Reveal>
           <div className="cunxi-subhead">
@@ -209,62 +209,79 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
           </Reveal>
         </div>
 
-        <Reveal>
-          <div className="cunxi-subhead">
-            <h3 className="cunxi-h3">03 · App UI 系统 / Soft Brand + Neutral Structure</h3>
-            <span>独立于品牌识别</span>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.02}>
-          <div style={{ marginTop: 32 }}>
-            <AssetFrame
-              src={cunxiAssets.brand.system}
-              alt="寸隙 App 界面系统总览 —— 多屏对角阵列"
-              label="界面系统总览 / Screens Overview"
-              hint="908 × 849 · 多屏阵列"
-              ratio="908 / 849"
-              onOpen={onOpenImage}
-            />
-            <p className="cunxi-small" style={{ marginTop: 12, textAlign: "center" }}>
-              界面系统总览 / Screens Overview —— 点击可放大查看
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.04}>
-          <div className="cunxi-card">
-            <p className="cunxi-body" style={{ marginTop: 0 }}>
-              App 界面采用「柔和品牌感 + 中性信息结构」的方向：背景使用柔和渐变与玻璃质感，
-              信息层保持中性灰阶与清晰层级。以下 token 属于产品界面系统，不与上面的品牌色板混为一套。
-            </p>
-
-            <div className="cunxi-grid cunxi-grid--2" style={{ marginTop: 22 }}>
-              <div>
-                <p className="cunxi-small">Primary / 主色</p>
-                <div style={{ display: "flex", gap: 10, marginTop: 9 }}>
-                  <div style={{ flex: 1, height: 64, borderRadius: 12, background: "#4F7EF5" }} />
-                  <div style={{ flex: 1, height: 64, borderRadius: 12, background: "#A77BE6" }} />
+        <ShowcaseBoard
+          index="03"
+          enLabel="App UI System / Soft Brand + Neutral Structure"
+          title="App UI 系统"
+          intro="界面层与品牌识别刻意分离：背景使用柔和渐变与玻璃质感，信息层保持中性灰阶与清晰层级。下方把真实界面总览与界面 token 放在悬浮白卡上，便于与品牌色板对照查看。"
+          wordmark="INTERFACE"
+        >
+          <div className="cunxi-showcase-col">
+            <Reveal delay={0.02}>
+              <div className="cunxi-showcase-card">
+                <p className="cunxi-eyebrow">Screens Overview / 界面总览</p>
+                <div style={{ marginTop: 16, display: "grid", gap: 18 }}>
+                  <AssetFrame
+                    src={cunxiAssets.brand.system}
+                    alt="寸隙 App 界面系统总览 —— 多屏对角阵列"
+                    label="界面系统总览 / Screens Overview"
+                    hint="908 × 849 · 多屏阵列"
+                    ratio="908 / 849"
+                    onOpen={onOpenImage}
+                  />
+                  <AssetFrame
+                    src={cunxiAssets.brand.showcase}
+                    alt="寸隙 App 双屏展示 —— 注册页与首页，星云 IP 环绕"
+                    label="双屏展示 / Dual Screen Showcase"
+                    hint="1564 × 1006 · 注册页 + 首页"
+                    ratio="1564 / 1006"
+                    onOpen={onOpenImage}
+                  />
                 </div>
-                <p className="cunxi-small" style={{ marginTop: 8 }}>
-                  #4F7EF5 / #A77BE6
+                <p className="cunxi-small" style={{ marginTop: 12, textAlign: "center" }}>
+                  界面系统总览与双屏展示 —— 点击可放大查看
                 </p>
               </div>
-
-              <div>
-                <p className="cunxi-small">Background Gradient / 背景渐变</p>
-                <div className="cunxi-token-gradient" style={{ marginTop: 9 }} />
-                <p className="cunxi-small" style={{ marginTop: 8 }}>
-                  #DCE9FB → #E5DCFA → #FBE9F1
-                </p>
-              </div>
-            </div>
-
-            <p className="cunxi-small" style={{ marginTop: 16 }}>
-              中文 UI 使用 Noto Sans SC；该层 token 只用于 App 界面，不反向定义品牌色。
-            </p>
+            </Reveal>
           </div>
-        </Reveal>
+
+          <div className="cunxi-showcase-col cunxi-showcase-col--offset">
+            <Reveal delay={0.04}>
+              <div className="cunxi-showcase-card">
+                <p className="cunxi-eyebrow">UI Tokens / 界面 token</p>
+                <p className="cunxi-body" style={{ marginTop: 14 }}>
+                  App 界面采用「柔和品牌感 + 中性信息结构」：背景使用柔和渐变与玻璃质感，
+                  信息层保持中性灰阶与清晰层级。以下 token 属于产品界面系统，不与品牌色板混为一套。
+                </p>
+
+                <div className="cunxi-grid cunxi-grid--2" style={{ marginTop: 22 }}>
+                  <div>
+                    <p className="cunxi-small">Primary / 主色</p>
+                    <div style={{ display: "flex", gap: 10, marginTop: 9 }}>
+                      <div style={{ flex: 1, height: 64, borderRadius: 12, background: "#4F7EF5" }} />
+                      <div style={{ flex: 1, height: 64, borderRadius: 12, background: "#A77BE6" }} />
+                    </div>
+                    <p className="cunxi-small" style={{ marginTop: 8 }}>
+                      #4F7EF5 / #A77BE6
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="cunxi-small">Background Gradient / 背景渐变</p>
+                    <div className="cunxi-token-gradient" style={{ marginTop: 9 }} />
+                    <p className="cunxi-small" style={{ marginTop: 8 }}>
+                      #DCE9FB → #E5DCFA → #FBE9F1
+                    </p>
+                  </div>
+                </div>
+
+                <p className="cunxi-small" style={{ marginTop: 16 }}>
+                  中文 UI 使用 Noto Sans SC；该层 token 只用于 App 界面，不反向定义品牌色。
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </ShowcaseBoard>
       </div>
     </section>
   );

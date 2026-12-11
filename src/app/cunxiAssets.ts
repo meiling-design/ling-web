@@ -9,6 +9,8 @@
  *   app-screens/home.webp | analysis.webp | matching-detail.webp
  *                gap-analysis.webp | ai-chat.webp | career-assets.webp
  *                analysis-history.webp
+ *   app-screens/design/01CUNXI_*.png … 22CUNXI_*.png
+ *                （CUNXI1.0 完整设计稿 22 张，见 cunxiAssets.design 语义槽位）
  *   ip/nebula-poster.webp（星云 IP 主宣传海报）
  *   ip/nebula-ai-{idle,thinking,responding,completed,office}.svg（App 实际调用状态图 + 同名 -blink 眨眼版）
  *   ip/nebula-home-welcome.svg（首页欢迎 + -blink 眨眼版）
@@ -47,6 +49,7 @@ export interface CunxiAssets {
     system: string | null;
     cover: string | null;
     coverPlaceholder: string | null;
+    showcase: string | null;
   };
   ip: {
     poster: string | null;
@@ -73,6 +76,31 @@ export interface CunxiAssets {
     assets: string | null;
     history: string | null;
   };
+  /** CUNXI1.0 完整设计稿（22 张，语义化槽位，均位于 app-screens/design/） */
+  design: {
+    welcome: string | null;
+    createAccount: string | null;
+    onboarding: string | null;
+    uploadResume: string | null;
+    resumeProgress: string | null;
+    profileCreated: string | null;
+    careerAssets: string | null;
+    logoutConfirm: string | null;
+    home: string | null;
+    careerAnalysis: string | null;
+    jobProgress: string | null;
+    matchScore: string | null;
+    bestMatch: string | null;
+    profile: string | null;
+    myResume1: string | null;
+    myResume2: string | null;
+    aiAdvisor: string | null;
+    aiChat: string | null;
+    growthHistory: string | null;
+    pro: string | null;
+    matchHistory: string | null;
+    calendarCard: string | null;
+  };
 }
 
 export const cunxiAssets: CunxiAssets = {
@@ -84,6 +112,7 @@ export const cunxiAssets: CunxiAssets = {
     system: find("brand/cunxi-brand-system.webp", "brand/cunxi-brand-system.jpg", "brand/cunxi-brand-system.png"),
     cover: find("brand/cunxi-cover.webp", "brand/cunxi-cover.jpg", "brand/cunxi-cover.png"),
     coverPlaceholder: find("brand/cunxi-cover-placeholder.svg"),
+    showcase: find("brand/cunxi-showcase-dual.webp", "brand/cunxi-showcase-dual.jpg", "brand/cunxi-showcase-dual.png"),
   },
   ip: {
     poster: find("ip/nebula-poster.webp", "ip/nebula-poster.png", "ip/nebula-poster.jpg"),
@@ -109,6 +138,30 @@ export const cunxiAssets: CunxiAssets = {
     ai: find("app-screens/ai-chat.webp", "app-screens/ai-chat.png", "app-screens/ai-chat.jpg"),
     assets: find("app-screens/career-assets.webp", "app-screens/career-assets.png", "app-screens/career-assets.jpg"),
     history: find("app-screens/analysis-history.webp", "app-screens/analysis-history.png", "app-screens/analysis-history.jpg"),
+  },
+  design: {
+    welcome: find("app-screens/design/01CUNXI_welcome.png"),
+    createAccount: find("app-screens/design/02CUNXI_create_account.png"),
+    onboarding: find("app-screens/design/03CUNXI_onboarding.png"),
+    uploadResume: find("app-screens/design/04CUNXI_upload_resume.png"),
+    resumeProgress: find("app-screens/design/05CUNXI_resume_analysis_progress.png"),
+    profileCreated: find("app-screens/design/06CUNXI_profile_created.png"),
+    careerAssets: find("app-screens/design/07CUNXI_career_assets.png"),
+    logoutConfirm: find("app-screens/design/08CUNXI_logout_confirm.png"),
+    home: find("app-screens/design/09CUNXI_home.png"),
+    careerAnalysis: find("app-screens/design/10CUNXI_career_analysis.png"),
+    jobProgress: find("app-screens/design/11CUNXI_job_analysis_progress.png"),
+    matchScore: find("app-screens/design/12CUNXI_result_match_score.png"),
+    bestMatch: find("app-screens/design/13CUNXI_result_best_match.png"),
+    profile: find("app-screens/design/14CUNXI_profile.png"),
+    myResume1: find("app-screens/design/15CUNXI_my_resume_1.png"),
+    myResume2: find("app-screens/design/16CUNXI_my_resume_2.png"),
+    aiAdvisor: find("app-screens/design/17CUNXI_ai_career_advisor.png"),
+    aiChat: find("app-screens/design/18CUNXI_ai_chat.png"),
+    growthHistory: find("app-screens/design/19CUNXI_growth_history.png"),
+    pro: find("app-screens/design/20CUNXI_careerly_pro.png"),
+    matchHistory: find("app-screens/design/21CUNXI_match_history.png"),
+    calendarCard: find("app-screens/design/22CUNXI_calendar_card.png"),
   },
 };
 

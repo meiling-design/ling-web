@@ -37,7 +37,7 @@ export function Reflection() {
     <section id="reflection" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="08"
+          index="09"
           label="从一个构想到一个可运行的产品"
           enLabel="Reflection & Roadmap"
           lede="寸隙从一个关于职业成长的产品构想开始，逐步发展为具备移动端界面、后端服务与 AI 工作流的实际产品。从产品定位、功能规划，到交互设计、AI 能力接入与工程实现，这个项目尝试验证一件事：一个围绕职业成长的 AI 产品，如何从想法走向真实使用。"

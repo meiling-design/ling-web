@@ -16,7 +16,8 @@ interface Feature {
   index: string;
   title: string;
   en: string;
-  screen: keyof typeof cunxiAssets.screens;
+  screen: keyof typeof cunxiAssets.design;
+  detailScreen: keyof typeof cunxiAssets.design;
   screenLabel: string;
   detailLabel: string;
   desc: string;
@@ -30,9 +31,10 @@ const features: Feature[] = [
     index: "01",
     title: "职业资产管理",
     en: "Career Assets",
-    screen: "assets",
+    screen: "careerAssets",
+    detailScreen: "myResume1",
     screenLabel: "职业资产 / Career Assets",
-    detailLabel: "资产编辑局部放大 / Detail Crop",
+    detailLabel: "我的简历 / My Resume",
     desc: "把分散的经历整理成个人职业资产。用户可以整理个人工作经历、项目经历、技能信息，并通过简历信息建立个人职业资料。",
     points: ["工作经历管理", "项目经历管理", "技能信息管理", "简历导入与管理", "职业信息的持续补充"],
     value: "减少重复整理，让个人经历成为后续分析可以使用的信息基础。",
@@ -51,9 +53,10 @@ const features: Feature[] = [
     index: "02",
     title: "多岗位匹配分析",
     en: "Multi-Job Matching",
-    screen: "analysis",
-    screenLabel: "多岗位分析 / Analysis",
-    detailLabel: "匹配结果局部放大 / Detail Crop",
+    screen: "careerAnalysis",
+    detailScreen: "jobProgress",
+    screenLabel: "职业分析 / Career Analysis",
+    detailLabel: "岗位分析进度 / Analysis Progress",
     desc: "不只分析一个岗位，也能比较不同职业方向。用户可以添加多个目标岗位 JD，使用同一份职业信息进行分析，获得不同岗位的匹配结果和排序。",
     points: ["多份 JD 导入", "岗位信息解析", "多岗位匹配分析", "0–100 匹配分数展示", "跨岗位排名"],
     value: "帮助用户横向理解不同目标岗位与自身经历之间的适配情况。",
@@ -63,9 +66,10 @@ const features: Feature[] = [
     index: "03",
     title: "能力匹配与差距分析",
     en: "Capability Gap Analysis",
-    screen: "match",
-    screenLabel: "匹配详情 / Matching Detail",
-    detailLabel: "Gap 分析局部放大 / Detail Crop",
+    screen: "matchScore",
+    detailScreen: "bestMatch",
+    screenLabel: "分析结果 · 岗位匹配度 / Match Score",
+    detailLabel: "分析结果 · 最匹配岗位 / Best Match",
     desc: "让匹配结果不止停留在一个数字。分析结果不仅呈现匹配分数，还会提供匹配原因、优势、能力差距与建议，让用户进一步理解结果背后的信息。",
     points: ["匹配原因", "优势识别", "Gap 分析", "改进建议", "分析结果详情"],
     value: "帮助用户从「是否匹配」进一步理解「为什么匹配」以及「还有哪些不足」。",
@@ -80,9 +84,10 @@ const features: Feature[] = [
     index: "04",
     title: "AI 成长助手",
     en: "AI Career Companion",
-    screen: "ai",
-    screenLabel: "AI 对话 / AI Chat",
-    detailLabel: "流式对话局部放大 / Detail Crop",
+    screen: "aiChat",
+    detailScreen: "aiAdvisor",
+    screenLabel: "AI 顾问对话 / AI Chat",
+    detailLabel: "AI 职业顾问 / AI Advisor",
     desc: "让分析结果成为可以继续探索的问题。用户可以围绕自己的职业资产和岗位分析结果与 AI 进行持续对话，进一步追问能力差距、经历表达和职业方向等问题。",
     points: ["AI 流式对话（SSE）", "会话服务端持久化", "围绕职业问题持续追问", "分析结果的延伸讨论"],
     value: "让用户可以从结构化分析继续深入理解，而不只是阅读一份静态报告。",
@@ -92,9 +97,10 @@ const features: Feature[] = [
     index: "05",
     title: "历史分析与成长记录",
     en: "Analysis History & Records",
-    screen: "history",
-    screenLabel: "历史分析 / Analysis History",
-    detailLabel: "历史记录局部放大 / Detail Crop",
+    screen: "growthHistory",
+    detailScreen: "matchHistory",
+    screenLabel: "成长记录 / Growth History",
+    detailLabel: "岗位匹配变化记录 / Match History",
     desc: "保留每次探索的结果，为回看提供依据。用户可以查看过去的分析记录，继续管理职业信息，回顾不同阶段的分析结果。",
     points: ["历史分析列表", "分析结果回看", "职业资产更新"],
     value: "为职业信息的持续积累和历史回顾提供基础。",
@@ -112,7 +118,7 @@ export function Features({ onOpenImage }: FeaturesProps) {
     <section id="features" className="cunxi-section">
       <div className="cunxi-shell">
         <SectionHeading
-          index="04"
+          index="05"
           label="五个相互关联的能力模块"
           enLabel="Core Features & Experience"
           lede="从个人职业信息出发，寸隙将职业成长过程拆分为五个相互关联的能力模块。每个模块承担不同的任务，但共同服务于一个目标：帮助用户更清晰地理解自己的职业能力与发展方向。"
@@ -168,28 +174,33 @@ export function Features({ onOpenImage }: FeaturesProps) {
                   ))}
                 </div>
 
-                <div style={{ display: "grid", gap: 20, alignContent: "start" }}>
+                <div className="cunxi-feature-shots">
                   <Reveal delay={0.06}>
                     <AssetFrame
                       variant="phone"
-                      src={cunxiAssets.screens[feature.screen]}
+                      src={cunxiAssets.design[feature.screen]}
                       label={feature.screenLabel}
-                      hint="9 : 19 · 390 × 844"
+                      hint="9 : 19 · 界面展示"
                       onOpen={onOpenImage}
                     />
                     <div className="cunxi-phone-caption">
-                      <strong>{feature.title}</strong>
-                      <span>真实截图待替换 / UI PREVIEW</span>
+                      <strong>{feature.screenLabel.split(" / ")[0]}</strong>
+                      <span>界面展示 / UI DESIGN</span>
                     </div>
                   </Reveal>
 
                   <Reveal delay={0.1}>
                     <AssetFrame
-                      src={null}
+                      variant="phone"
+                      src={cunxiAssets.design[feature.detailScreen]}
                       label={feature.detailLabel}
-                      hint="局部放大 · 待真实截图补充"
-                      ratio="4 / 3"
+                      hint="9 : 19 · 界面展示"
+                      onOpen={onOpenImage}
                     />
+                    <div className="cunxi-phone-caption">
+                      <strong>{feature.detailLabel.split(" / ")[0]}</strong>
+                      <span>界面展示 / UI DESIGN</span>
+                    </div>
                   </Reveal>
                 </div>
               </div>

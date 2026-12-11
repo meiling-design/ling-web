@@ -1,12 +1,43 @@
 import { cunxiAssets } from "../../../../cunxiAssets";
 import { AssetFrame } from "../components/AssetFrame";
-import { PhoneCarousel } from "../components/PhoneCarousel";
 import { Reveal } from "../components/Reveal";
 
-const phoneEntries = [
-  { key: "home" as const, caption: "职业旅程", subcaption: "Career Journey · 真实截图" },
-  { key: "analysis" as const, caption: "岗位分析", subcaption: "Analysis · 待替换" },
-  { key: "ai" as const, caption: "AI 对话", subcaption: "AI Chat · 待替换" },
+/** 四个一级页面（取自产品真实信息架构，见 03 章 Navigation） */
+const mainPages: {
+  tab: string;
+  title: string;
+  desc: string;
+  screen: keyof typeof cunxiAssets.design;
+  state: string;
+}[] = [
+  {
+    tab: "Tab 01",
+    title: "职业旅程",
+    desc: "职业资产、当前目标与成长记录的总览",
+    screen: "home",
+    state: "首页 · 界面展示",
+  },
+  {
+    tab: "Tab 02",
+    title: "分析",
+    desc: "查看匹配分、多岗位排名、能力 Gap 与成长建议",
+    screen: "bestMatch",
+    state: "分析结果 · 界面展示",
+  },
+  {
+    tab: "Tab 03",
+    title: "AI",
+    desc: "围绕分析与职业资产持续追问，把结论推进为行动",
+    screen: "aiChat",
+    state: "AI 顾问对话 · 界面展示",
+  },
+  {
+    tab: "Tab 04",
+    title: "我的",
+    desc: "工作经历、项目、技能、简历版本与历史分析",
+    screen: "profile",
+    state: "个人中心 · 界面展示",
+  },
 ];
 
 const values = ["看见自己", "理解目标", "认识差距", "持续探索"];
@@ -119,21 +150,34 @@ export function ProductOverview({ onOpenImage }: { onOpenImage?: (src: string) =
 
         <div className="cunxi-hero-phones">
           <div className="cunxi-hero-phones-head">
-            <h2 className="cunxi-h3">产品界面 / App Screens</h2>
-            <span className="cunxi-small">可滑动 / Swipe to Browse</span>
+            <h2 className="cunxi-h3">四个一级页面 / App Screens</h2>
+            <span className="cunxi-small">Tab 01—04 · 横向排布</span>
           </div>
-          <Reveal delay={0.06}>
-            <PhoneCarousel
-              items={phoneEntries.map((entry) => ({
-                key: entry.key,
-                src: cunxiAssets.screens[entry.key],
-                label: entry.caption,
-                caption: entry.caption,
-                subcaption: entry.subcaption,
-              }))}
-              onOpen={onOpenImage}
-            />
-          </Reveal>
+          <div className="cunxi-screen-row">
+            {mainPages.map((page, index) => (
+              <Reveal key={page.tab} delay={0.05 * index}>
+                <div className="cunxi-screen-item">
+                  <div className="cunxi-screen-item-head">
+                    <span className="cunxi-screen-tab">{page.tab}</span>
+                    <strong>{page.title}</strong>
+                  </div>
+                  <AssetFrame
+                    variant="phone"
+                    src={cunxiAssets.design[page.screen]}
+                    label={`${page.title} / ${page.tab}`}
+                    hint="9 : 19 · 界面展示"
+                    onOpen={onOpenImage}
+                  />
+                  <p className="cunxi-screen-desc">{page.desc}</p>
+                  <span className="cunxi-screen-state">{page.state}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="cunxi-screen-note cunxi-small">
+            四个标题对应产品的一级 Tab 结构，画面为 CUNXI 1.0 界面设计稿（UI Design），
+            用于说明各模块的信息组织与界面关系。
+          </p>
         </div>
       </div>
     </section>
