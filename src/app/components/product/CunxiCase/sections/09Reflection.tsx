@@ -18,13 +18,6 @@ const milestones = [
   { label: "后续迭代", value: "分析追溯、版本对比与解释能力" },
 ];
 
-const limits = [
-  "分析结果与简历版本的追溯关系仍需完善",
-  "更细的能力维度解释仍有扩展空间",
-  "历史结果的版本对比体验尚未完成",
-  "用户验证样本有限，尚不能证明产品的普遍效果",
-];
-
 const nextSteps = [
   "完善职业资产与历史分析的关联",
   "提升分析结果的可解释性",
@@ -101,40 +94,22 @@ export function Reflection() {
           ))}
         </div>
 
-        {/* 9.3 当前限制 / 9.4 下一阶段 */}
-        <div className="cunxi-grid cunxi-grid--2" style={{ marginTop: 56 }}>
-          <Reveal delay={0.04}>
-            <div className="cunxi-card" style={{ height: "100%" }}>
-              <div className="cunxi-gap-col-head">
-                <h3 className="cunxi-h3" style={{ margin: 0 }}>
-                  9.3 当前限制
-                </h3>
-                <span className="cunxi-badge cunxi-badge--planned">LIMITS</span>
-              </div>
-              <ul className="cunxi-list" style={{ marginTop: 16 }}>
-                {limits.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+        {/* 9.3 下一阶段 */}
+        <Reveal delay={0.04}>
+          <div className="cunxi-card" style={{ marginTop: 56 }}>
+            <div className="cunxi-gap-col-head">
+              <h3 className="cunxi-h3" style={{ margin: 0 }}>
+                9.3 下一阶段
+              </h3>
+              <span className="cunxi-badge">NEXT</span>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="cunxi-card" style={{ height: "100%" }}>
-              <div className="cunxi-gap-col-head">
-                <h3 className="cunxi-h3" style={{ margin: 0 }}>
-                  9.4 下一阶段
-                </h3>
-                <span className="cunxi-badge">NEXT</span>
-              </div>
-              <ul className="cunxi-list" style={{ marginTop: 16 }}>
-                {nextSteps.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+            <ul className="cunxi-list" style={{ marginTop: 16 }}>
+              {nextSteps.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
 
         <Reveal delay={0.1}>
           <div className="cunxi-note cunxi-note--soft" style={{ marginTop: 32 }}>

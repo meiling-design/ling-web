@@ -146,14 +146,14 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
           <div className="cunxi-showcase-col">
             <Reveal delay={0.02}>
               <div className="cunxi-showcase-card">
-                <p className="cunxi-eyebrow">Screens Overview / 界面总览</p>
+                <p className="cunxi-eyebrow">Personal Account / 个人主页</p>
                 <div style={{ marginTop: 16, display: "grid", gap: 18 }}>
                   <AssetFrame
-                    src={cunxiAssets.brand.system}
-                    alt="寸隙 App 界面系统总览 —— 多屏对角阵列"
-                    label="界面系统总览 / Screens Overview"
-                    hint="908 × 849 · 多屏阵列"
-                    ratio="908 / 849"
+                    src={cunxiAssets.brand.profileHome}
+                    alt="寸隙 App 个人主页界面设计 —— 手机实机展示与界面拆解"
+                    label="个人主页界面设计 / Personal Account"
+                    hint="2896 × 2168 · 个人主页"
+                    ratio="2896 / 2168"
                     onOpen={onOpenImage}
                   />
                   <AssetFrame
@@ -166,7 +166,7 @@ export function BrandVisual({ onOpenImage }: { onOpenImage?: (src: string) => vo
                   />
                 </div>
                 <p className="cunxi-small" style={{ marginTop: 12, textAlign: "center" }}>
-                  界面系统总览与双屏展示 —— 点击可放大查看
+                  个人主页界面与双屏展示 —— 点击可放大查看
                 </p>
               </div>
             </Reveal>

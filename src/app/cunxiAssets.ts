@@ -54,6 +54,8 @@ export interface CunxiAssets {
     banner: string | null;
     /** App 页面整体展示（src/assets/cunxi_ App_iso.jpg） */
     appIso: string | null;
+    /** 个人主页界面设计展板（src/assets/CUNXI_个人主页界面设计 .png） */
+    profileHome: string | null;
   };
   ip: {
     poster: string | null;
@@ -119,6 +121,7 @@ export const cunxiAssets: CunxiAssets = {
     showcase: find("brand/cunxi-showcase-dual.webp", "brand/cunxi-showcase-dual.jpg", "brand/cunxi-showcase-dual.png"),
     banner: local("CUNXI_banner.png") || null,
     appIso: local("cunxi_ App_iso.jpg") || null,
+    profileHome: local("CUNXI_个人主页界面设计 .png") || null,
   },
   ip: {
     poster: find("ip/nebula-poster.webp", "ip/nebula-poster.png", "ip/nebula-poster.jpg"),
