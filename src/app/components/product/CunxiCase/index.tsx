@@ -10,8 +10,8 @@ import { CaseChapterNav } from "../CaseChapterNav";
 import { scrollToCaseChapter, useActiveChapter } from "../useActiveChapter";
 import { CaseFooterNav } from "./components/CaseFooterNav";
 import { ProductOverview } from "./sections/01ProductOverview";
-import { UserResearch } from "./sections/02UserResearch";
-import { Scenarios } from "./sections/03Scenarios";
+import { UserUnderstanding } from "./sections/02UserResearch";
+import { ProblemStrategy } from "./sections/03ProblemStrategy";
 import { Framework } from "./sections/04Framework";
 import { Features } from "./sections/05Features";
 import { Advantages } from "./sections/06Advantages";
@@ -31,24 +31,31 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
   const activeId = useActiveChapter(CUNXI_CHAPTERS);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  /** 首屏主视觉铺满时隐藏章节导航，滚过主视觉后淡入 */
+  const [isHeroInView, setIsHeroInView] = useState(true);
 
   const { currentIndex, prevId, nextId } = useProjectNavigation(id, allProjectIds, {
     isDisabled: isLightboxOpen,
   });
 
-  /** 页面上实际展示的设计稿（01 章 4 张 + 04 章 10 个图位，去重后 12 张） */
+  /** 页面上实际展示的设计稿（01 章整体预览 + 05 章 10 个图位 + 08 章资产） */
   const gallery = useMemo(() => {
     const displayed: (keyof typeof cunxiAssets.design)[] = [
-      "home", "bestMatch", "aiChat", "profile",
       "careerAssets", "myResume1",
       "careerAnalysis", "jobProgress",
-      "matchScore", "aiAdvisor",
+      "matchScore", "bestMatch",
+      "aiChat", "aiAdvisor",
       "growthHistory", "matchHistory",
     ];
     const design = displayed.map((key) => cunxiAssets.design[key]);
-    return [cunxiAssets.brand.system, cunxiAssets.brand.showcase, ...design, cunxiAssets.ip.poster].filter(
-      (value): value is string => Boolean(value),
-    );
+    return [
+      cunxiAssets.brand.banner,
+      cunxiAssets.brand.appIso,
+      cunxiAssets.brand.system,
+      cunxiAssets.brand.showcase,
+      ...design,
+      cunxiAssets.ip.poster,
+    ].filter((value): value is string => Boolean(value));
   }, []);
 
   // DEV 断言：章节数量与 DOM 必须一致
@@ -75,17 +82,18 @@ export function CunxiCase({ project, id, allProjectIds }: CunxiCaseProps) {
 
   return (
     <div className="cunxi-case">
-      <BackToHomeLink />
+      <BackToHomeLink isHidden={isHeroInView} />
       <CaseChapterNav
         chapters={CUNXI_CHAPTERS}
         activeId={activeId}
         onNavigate={navigateToChapter}
         ariaLabel="寸隙案例章节导航"
+        isHidden={isHeroInView}
       />
 
-      <ProductOverview onOpenImage={openImage} />
-      <UserResearch />
-      <Scenarios />
+      <ProductOverview onOpenImage={openImage} onHeroInViewChange={setIsHeroInView} />
+      <UserUnderstanding />
+      <ProblemStrategy />
       <Framework />
       <Features onOpenImage={openImage} />
       <Advantages />

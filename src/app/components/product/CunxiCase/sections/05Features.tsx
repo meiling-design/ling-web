@@ -20,7 +20,8 @@ interface Feature {
   detailScreen: keyof typeof cunxiAssets.design;
   screenLabel: string;
   detailLabel: string;
-  desc: string;
+  problem: string;
+  strategy: string;
   points: string[];
   value: string;
   notes: FeatureNote[];
@@ -35,9 +36,10 @@ const features: Feature[] = [
     detailScreen: "myResume1",
     screenLabel: "职业资产 / Career Assets",
     detailLabel: "我的简历 / My Resume",
-    desc: "把分散的经历整理成个人职业资产。用户可以整理个人工作经历、项目经历、技能信息，并通过简历信息建立个人职业资料。",
-    points: ["工作经历管理", "项目经历管理", "技能信息管理", "简历导入与管理", "职业信息的持续补充"],
-    value: "减少重复整理，让个人经历成为后续分析可以使用的信息基础。",
+    problem: "个人经历分散在不同简历和工作记录中，难以形成统一的职业信息基础。",
+    strategy: "将个人工作经历、项目经历、技能与简历信息组织为可持续管理的职业资产。",
+    points: ["简历导入与管理", "工作经历管理", "项目经历管理", "技能信息管理", "职业信息补充"],
+    value: "让过去的经历不再只是一次性用于投递的材料，而成为后续分析可以调用的信息基础。",
     notes: [
       {
         title: "奖项：结构预留，尚未解析",
@@ -57,9 +59,10 @@ const features: Feature[] = [
     detailScreen: "jobProgress",
     screenLabel: "职业分析 / Career Analysis",
     detailLabel: "岗位分析进度 / Analysis Progress",
-    desc: "不只分析一个岗位，也能比较不同职业方向。用户可以添加多个目标岗位 JD，使用同一份职业信息进行分析，获得不同岗位的匹配结果和排序。",
-    points: ["多份 JD 导入", "岗位信息解析", "多岗位匹配分析", "0–100 匹配分数展示", "跨岗位排名"],
-    value: "帮助用户横向理解不同目标岗位与自身经历之间的适配情况。",
+    problem: "用户可能同时考虑多个职业方向，单独分析某个岗位不足以帮助用户进行横向比较。",
+    strategy: "支持多个目标岗位在同一轮分析中进行比较。",
+    points: ["多份 JD 导入", "岗位信息解析", "多岗位匹配分析", "匹配分数展示", "跨岗位排序"],
+    value: "帮助用户理解不同目标岗位与自身经历之间的适配差异。",
     notes: [],
   },
   {
@@ -70,9 +73,10 @@ const features: Feature[] = [
     detailScreen: "bestMatch",
     screenLabel: "分析结果 · 岗位匹配度 / Match Score",
     detailLabel: "分析结果 · 最匹配岗位 / Best Match",
-    desc: "让匹配结果不止停留在一个数字。分析结果不仅呈现匹配分数，还会提供匹配原因、优势、能力差距与建议，让用户进一步理解结果背后的信息。",
-    points: ["匹配原因", "优势识别", "Gap 分析", "改进建议", "分析结果详情"],
-    value: "帮助用户从「是否匹配」进一步理解「为什么匹配」以及「还有哪些不足」。",
+    problem: "一个匹配分数无法充分解释用户为什么适合某个岗位，也无法说明还存在哪些不足。",
+    strategy: "将匹配结果进一步拆解为原因、优势与能力差距。",
+    points: ["匹配原因", "优势识别", "Gap 分析", "改进建议", "结果详情"],
+    value: "让用户从「是否匹配」进一步理解「为什么匹配」与「还有哪些不足」。",
     notes: [
       {
         title: "细分评分不是每次都返回",
@@ -88,9 +92,10 @@ const features: Feature[] = [
     detailScreen: "aiAdvisor",
     screenLabel: "AI 顾问对话 / AI Chat",
     detailLabel: "AI 职业顾问 / AI Advisor",
-    desc: "让分析结果成为可以继续探索的问题。用户可以围绕自己的职业资产和岗位分析结果与 AI 进行持续对话，进一步追问能力差距、经历表达和职业方向等问题。",
-    points: ["AI 流式对话（SSE）", "会话服务端持久化", "围绕职业问题持续追问", "分析结果的延伸讨论"],
-    value: "让用户可以从结构化分析继续深入理解，而不只是阅读一份静态报告。",
+    problem: "静态分析报告难以覆盖用户在职业探索过程中产生的所有问题。",
+    strategy: "将 AI 对话与职业资产、岗位分析联系起来，支持用户进一步探索。",
+    points: ["AI 流式对话", "职业问题追问", "分析结果延伸讨论", "对话历史管理"],
+    value: "让分析结果成为持续交流的起点，而不是一次性阅读的终点。",
     notes: [],
   },
   {
@@ -101,13 +106,14 @@ const features: Feature[] = [
     detailScreen: "matchHistory",
     screenLabel: "成长记录 / Growth History",
     detailLabel: "岗位匹配变化记录 / Match History",
-    desc: "保留每次探索的结果，为回看提供依据。用户可以查看过去的分析记录，继续管理职业信息，回顾不同阶段的分析结果。",
-    points: ["历史分析列表", "分析结果回看", "职业资产更新"],
-    value: "为职业信息的持续积累和历史回顾提供基础。",
+    problem: "职业经历不断变化，用户需要回顾过去的分析，理解不同阶段的探索过程。",
+    strategy: "保留历史分析记录，并允许用户持续更新职业信息。",
+    points: ["历史分析列表", "分析结果回看", "职业资产更新", "历史记录管理"],
+    value: "为职业探索提供连续的记录基础。",
     notes: [
       {
         title: "能力边界按实际实现说明",
-        body: "分析结果与简历版本的准确绑定、版本间变化比较、排名变化事件，需要按照实际实现状态分别说明：历史结果按版本保留、可回看；版本对比界面仍在规划中；排名变化事件当前不会生成，不被包装为已完成的成长追踪系统。",
+        body: "历史结果按版本保留、可回看；简历版本与历史分析的准确绑定、版本差异比较仍在规划中；排名变化事件当前不会自动生成。不把部分能力包装成已完成的成长追踪系统。",
       },
     ],
   },
@@ -119,9 +125,10 @@ export function Features({ onOpenImage }: FeaturesProps) {
       <div className="cunxi-shell">
         <SectionHeading
           index="05"
-          label="五个相互关联的能力模块"
+          label="核心功能与体验"
           enLabel="Core Features & Experience"
-          lede="从个人职业信息出发，寸隙将职业成长过程拆分为五个相互关联的能力模块。每个模块承担不同的任务，但共同服务于一个目标：帮助用户更清晰地理解自己的职业能力与发展方向。"
+          enSubtitle="From Design Problems to Real Interfaces"
+          lede="从个人职业信息出发，寸隙将职业成长过程拆分为五个相互关联的能力模块。每个模块按「设计问题 → 设计策略 → 功能实现 → 体验价值」组织，通过界面说明产品策略如何被转化为具体体验。"
         />
 
         {features.map((feature, index) => {
@@ -140,13 +147,27 @@ export function Features({ onOpenImage }: FeaturesProps) {
               <div className={`cunxi-split${flip ? " cunxi-split--flip" : ""}`} style={{ marginTop: 40, gap: 56 }}>
                 <div style={{ display: "grid", gap: 18, alignContent: "start" }}>
                   <Reveal delay={0.04}>
-                    <p className="cunxi-body">{feature.desc}</p>
+                    <div>
+                      <p className="cunxi-eyebrow" style={{ marginBottom: 8 }}>
+                        设计问题 / Design Problem
+                      </p>
+                      <p className="cunxi-body">{feature.problem}</p>
+                    </div>
+                  </Reveal>
+
+                  <Reveal delay={0.06}>
+                    <div>
+                      <p className="cunxi-eyebrow" style={{ marginBottom: 8 }}>
+                        设计策略 / Design Strategy
+                      </p>
+                      <p className="cunxi-body">{feature.strategy}</p>
+                    </div>
                   </Reveal>
 
                   <Reveal delay={0.08}>
                     <div>
                       <p className="cunxi-eyebrow" style={{ marginBottom: 14 }}>
-                        主要功能 / Key Capabilities
+                        功能实现 / Key Capabilities
                       </p>
                       <ul className="cunxi-list">
                         {feature.points.map((point) => (
@@ -158,7 +179,7 @@ export function Features({ onOpenImage }: FeaturesProps) {
 
                   <Reveal delay={0.12}>
                     <div className="cunxi-note">
-                      <span>功能价值：{feature.value}</span>
+                      <span>体验价值：{feature.value}</span>
                     </div>
                   </Reveal>
 

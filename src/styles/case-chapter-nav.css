@@ -35,6 +35,19 @@
   --cn-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
 }
 
+.case-chapter-nav,
+.case-nav-mobile {
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+/* 首屏主视觉占满视口时让出画面，滚过主视觉后淡入 */
+.case-chapter-nav.is-hidden,
+.case-nav-mobile.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* ---------- 桌面 ---------- */
 
 .case-chapter-nav {

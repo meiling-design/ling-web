@@ -13,6 +13,8 @@ interface CaseChapterNavProps {
   activeId: string;
   onNavigate: (id: string) => void;
   ariaLabel?: string;
+  /** 首屏主视觉占满视口时隐藏目录，滚过主视觉后再出现 */
+  isHidden?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export function CaseChapterNav({
   activeId,
   onNavigate,
   ariaLabel = "案例章节导航",
+  isHidden = false,
 }: CaseChapterNavProps) {
   const [open, setOpen] = useState(false);
   const active = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0];
@@ -39,7 +42,11 @@ export function CaseChapterNav({
   return (
     <>
       {/* 桌面：左侧固定紧凑目录 */}
-      <nav className="case-chapter-nav" aria-label={ariaLabel}>
+      <nav
+        className={`case-chapter-nav${isHidden ? " is-hidden" : ""}`}
+        aria-label={ariaLabel}
+        aria-hidden={isHidden || undefined}
+      >
         {chapters.map((chapter) => (
           <button
             key={chapter.id}
@@ -55,7 +62,7 @@ export function CaseChapterNav({
       </nav>
 
       {/* 窄屏：右下角浮动目录 */}
-      <div className="case-nav-mobile">
+      <div className={`case-nav-mobile${isHidden ? " is-hidden" : ""}`}>
         {open && (
           <div className="case-nav-panel" role="dialog" aria-label="章节目录">
             {chapters.map((chapter) => (

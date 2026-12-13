@@ -5,22 +5,22 @@ const steps = [
   {
     en: "SEE",
     title: "看见",
-    desc: "把工作经历、项目与技能整理成可阅读的职业资产，先看清自己拥有什么。",
+    desc: "认识职业资产 · 职业资产管理",
   },
   {
     en: "UNDERSTAND",
     title: "理解",
-    desc: "围绕目标岗位做能力匹配，解释匹配原因、优势与 Gap，而不是只给一个分数。",
+    desc: "理解目标与能力差距 · 多岗位匹配分析",
   },
   {
     en: "ACT",
     title: "行动",
-    desc: "通过 AI 对话继续追问差距，把结论拆成可以执行的下一步。",
+    desc: "进一步探索与追问 · AI 对话",
   },
   {
     en: "GROW",
     title: "成长",
-    desc: "保留多次分析结果，让能力变化被记录，形成可持续回看的成长轨迹。",
+    desc: "更新资料与回顾变化 · 历史记录",
   },
 ];
 
@@ -39,13 +39,13 @@ const pages = [
   { label: "Tab 04", title: "我的", desc: "工作经历、项目、技能、简历版本与历史分析。" },
 ];
 
-const infoFlow = [
+const userFlow = [
   "整理职业资产",
   "导入多个目标岗位",
-  "多岗位匹配分析",
-  "查看匹配详情",
-  "AI 对话探索",
-  "历史记录回看",
+  "执行多岗位分析",
+  "查看匹配结果",
+  "AI 进一步探索",
+  "回顾历史记录",
 ];
 
 export function Framework() {
@@ -54,10 +54,35 @@ export function Framework() {
       <div className="cunxi-shell">
         <SectionHeading
           index="04"
-          label="五大业务能力，组成一个职业成长体验"
+          label="产品架构"
           enLabel="Product Framework"
-          lede="寸隙围绕个人职业信息的整理、分析与持续探索建立产品能力。以职业资产作为信息基础，以岗位分析作为认知工具，以 AI 对话作为延伸入口，再通过历史记录保留每一次探索的过程。"
+          enSubtitle="Product Logic, Capabilities, IA & User Flow"
+          lede="基于用户需求与产品策略，寸隙将职业成长过程组织为四个相互连接的阶段：看见、理解、行动与成长。职业资产是整个体验的信息基础，多岗位分析帮助用户理解目标，AI 对话提供进一步探索的入口，历史记录则承接持续积累。"
         />
+
+        <Reveal delay={0.08}>
+          <div className="cunxi-note cunxi-note--soft" style={{ marginTop: 24 }}>
+            <span>
+              本章按四个层级说明产品：产品逻辑、业务架构、信息架构与用户流程。
+              它们回答的问题不同，不应混为一谈。
+            </span>
+          </div>
+        </Reveal>
+
+        {/* 4.1 产品核心逻辑 */}
+        <Reveal>
+          <div className="cunxi-subhead">
+            <h3 className="cunxi-h3">4.1 产品核心逻辑</h3>
+            <span>SEE → UNDERSTAND → ACT → GROW</span>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.04}>
+          <p className="cunxi-body" style={{ maxWidth: 760 }}>
+            四个阶段描述产品如何创造价值：先帮助用户看见自己的职业资产，再理解目标岗位与能力差距，
+            然后通过对话探索行动，最后把新的经历与分析结果积累下来。
+          </p>
+        </Reveal>
 
         <div className="cunxi-flow">
           {steps.map((step, index) => (
@@ -78,11 +103,25 @@ export function Framework() {
           </div>
         </Reveal>
 
+        <Reveal delay={0.14}>
+          <p className="cunxi-small" style={{ marginTop: 12 }}>
+            这四个阶段是产品体验模型，不代表用户必须按固定顺序完成所有步骤。
+          </p>
+        </Reveal>
+
+        {/* 4.2 业务架构 */}
         <Reveal>
           <div className="cunxi-subhead">
-            <h3 className="cunxi-h3">五大核心能力 / Capabilities</h3>
-            <span>Career Cognition · Capability · Exploration</span>
+            <h3 className="cunxi-h3">4.2 五大业务能力</h3>
+            <span>Business Capabilities</span>
           </div>
+        </Reveal>
+
+        <Reveal delay={0.04}>
+          <p className="cunxi-body" style={{ maxWidth: 760 }}>
+            业务架构回答产品由哪些核心能力组成。五项能力分别承担信息基础、目标比较、结果解释、
+            延伸探索与过程留存的职责。
+          </p>
         </Reveal>
 
         <div className="cunxi-map">
@@ -109,40 +148,72 @@ export function Framework() {
           </div>
         </Reveal>
 
-        <div className="cunxi-split" style={{ marginTop: 64 }}>
-          <div className="cunxi-overview-visual">
-            <Reveal delay={0.04}>
-              <p className="cunxi-eyebrow">产品信息流 / Information Flow</p>
-            </Reveal>
-            <div className="cunxi-taskflow" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "18px 0" }}>
-              {infoFlow.map((step, index) => (
-                <Reveal key={step} delay={0.03 * index}>
-                  <div className="cunxi-task-step">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <p>{step}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+        {/* 4.3 信息架构 */}
+        <Reveal>
+          <div className="cunxi-subhead">
+            <h3 className="cunxi-h3">4.3 产品信息架构</h3>
+            <span>Information Architecture</span>
           </div>
+        </Reveal>
 
-          <div className="cunxi-overview-visual">
-            <Reveal delay={0.04}>
-              <p className="cunxi-eyebrow">四个一级页面 / Navigation</p>
-            </Reveal>
-            {pages.map((page, index) => (
-              <Reveal key={page.label} delay={0.04 * index}>
-                <div className="cunxi-overview-row">
-                  <span>{page.label}</span>
-                  <div>
-                    <strong>{page.title}</strong>
-                    <p>{page.desc}</p>
-                  </div>
+        <Reveal delay={0.04}>
+          <p className="cunxi-body" style={{ maxWidth: 760 }}>
+            信息架构回答用户通过哪些页面使用产品。寸隙以四个一级 Tab 组织信息，
+            每个 Tab 对应一组明确的用户任务。
+          </p>
+        </Reveal>
+
+        <div className="cunxi-overview-visual" style={{ marginTop: 24 }}>
+          {pages.map((page, index) => (
+            <Reveal key={page.label} delay={0.04 * index}>
+              <div className="cunxi-overview-row">
+                <span>{page.label}</span>
+                <div>
+                  <strong>{page.title}</strong>
+                  <p>{page.desc}</p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
+
+        {/* 4.4 用户流程 */}
+        <Reveal>
+          <div className="cunxi-subhead">
+            <h3 className="cunxi-h3">4.4 核心业务流程</h3>
+            <span>Key User Flow</span>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.04}>
+          <p className="cunxi-body" style={{ maxWidth: 760 }}>
+            一次完整的多岗位分析，从整理职业资产开始，到回顾历史记录结束。
+            这个流程描述用户如何完成一次分析，而不是产品能力的全部关系。
+          </p>
+        </Reveal>
+
+        <div
+          className="cunxi-taskflow"
+          style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "18px 0" }}
+        >
+          {userFlow.map((step, index) => (
+            <Reveal key={step} delay={0.03 * index}>
+              <div className="cunxi-task-step">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{step}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={0.08}>
+          <div className="cunxi-note cunxi-note--soft" style={{ marginTop: 28 }}>
+            <span>
+              历史记录回看与职业资产更新不是必须依次完成的操作。实际使用中存在分支与回环，
+              不应把这个流程理解成严格的单向流程。
+            </span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

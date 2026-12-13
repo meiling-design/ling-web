@@ -254,7 +254,8 @@
 
 .cunxi-hero {
   position: relative;
-  padding: 132px 0 112px;
+  /* 顶部 80px 让开站点固定导航，主视觉紧随其后铺满剩余视口 */
+  padding: 80px 0 112px;
   overflow: hidden;
 }
 
@@ -354,6 +355,145 @@
   justify-content: space-between;
   gap: 24px;
   margin-top: 18px;
+}
+
+/* ---------- 01 Hero carousel（全宽全屏 · 原图铺满裁切） ---------- */
+
+.cunxi-hero-carousel {
+  position: relative;
+  width: 100%;
+  /* 视口高度减去固定导航 80px，首屏正好被主视觉填满 */
+  height: calc(100vh - 80px);
+  height: calc(100svh - 80px);
+  min-height: 480px;
+  overflow: hidden;
+  background: #141622;
+  isolation: isolate;
+}
+
+.cunxi-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+
+.cunxi-hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cunxi-hero-slide-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cx-hero-focus, center);
+}
+
+.cunxi-hero-carousel-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cunxi-hero-carousel-pill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(20, 22, 34, 0.46);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.cunxi-hero-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cunxi-hero-carousel-dot {
+  width: 26px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width 220ms ease, background 220ms ease;
+}
+
+.cunxi-hero-carousel-dot.is-active {
+  width: 44px;
+  background: #fff;
+}
+
+.cunxi-hero-carousel-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.cunxi-hero-carousel-count {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .cunxi-hero-carousel {
+    height: calc(100vh - 80px);
+    height: calc(100svh - 80px);
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 540px) {
+  .cunxi-hero-carousel {
+    height: calc(100vh - 80px);
+    height: calc(100svh - 80px);
+    min-height: 360px;
+  }
+
+  .cunxi-hero-carousel-ui {
+    bottom: 14px;
+  }
+
+  .cunxi-hero-carousel-pill {
+    gap: 10px;
+    padding: 6px 12px;
+  }
+
+  .cunxi-hero-carousel-dot {
+    width: 20px;
+  }
+
+  .cunxi-hero-carousel-dot.is-active {
+    width: 32px;
+  }
+
+  .cunxi-hero-carousel-count {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cunxi-hero-slide {
+    transition: none;
+  }
 }
 
 .cunxi-hero-phones {
@@ -1112,8 +1252,13 @@
 
 @media (max-width: 820px) {
   .cunxi-hero {
-    /* 给固定的「返回首页」按钮留出空间，避免遮挡 eyebrow */
-    padding: 148px 0 84px;
+    /* 主视觉紧随固定导航铺满首屏，返回首页按钮以浮层叠在图上 */
+    padding: 80px 0 84px;
+  }
+
+  /* 竖屏裁切空间有限，改用每张图单独的取景焦点 */
+  .cunxi-hero-slide-img {
+    object-position: var(--cx-hero-focus-mobile, var(--cx-hero-focus, center));
   }
 
   .cunxi-hero-tagline {
@@ -1205,7 +1350,7 @@
   }
 
   .cunxi-hero {
-    padding: 148px 0 72px;
+    padding: 80px 0 72px;
   }
 
   .cunxi-hero-title {
