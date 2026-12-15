@@ -81,7 +81,7 @@ const listingOverrides: Record<string, ListingOverride> = {
 
   // ====== Product Case Studies ======
   "yimo-vr-platform":            { image: localImages.cover00 },
-  "cunxi-ai-career-growth":      { image: cunxiCover ?? undefined },
+  "cunxi-ai-career-growth":      { title: "寸隙 CUNXI｜AI +职业成长APP", image: cunxiCover ?? undefined },
 };
 
 // ---- 内部函数 ----
@@ -133,7 +133,7 @@ export const projectGroups: ProjectGroup[] = [
     id: "product-cases",
     title: "Product Case Studies",
     subtitle: "产品设计 / 用户体验 · 技术探索",
-    projectIds: ["yimo-vr-platform", "cunxi-ai-career-growth"],
+    projectIds: ["cunxi-ai-career-growth", "yimo-vr-platform"],
     showDetailTags: false,
   },
   {
